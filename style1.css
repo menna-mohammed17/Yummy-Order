@@ -1,0 +1,130 @@
+*{
+    margin: 0;
+}
+header {
+    background-color: beige;
+    padding: 15px 0;
+    margin-bottom: 50px;
+    border-radius: 0 0 50px 50px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 32px;
+}
+
+ul {
+    display: flex;
+    justify-content: space-around;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+ul li a {
+    color: darkolivegreen;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+}
+.food {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #800000;
+    border-radius: 10px;
+   background-color: beige;
+}
+
+.food .beef,
+.food .chicken,
+.food .pizza {
+    width: 200px;
+    text-align: center;
+    background-color: beige;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.vegetables {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #800000;
+    border-radius: 10px;
+    background-color: beige;
+}
+
+.vegetables .tomatoes,
+.vegetables .cucumber,
+.vegetables .Carrots {
+    width: 200px;
+    text-align: center;
+    background-color: beige;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.fruits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #800000;
+    border-radius: 10px;
+    background-color: beige;
+}
+
+.fruits .apples,
+.fruits .bananas,
+.fruits .grapes {
+    width: 200px;
+    text-align: center;
+    background-color: beige;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.drinks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #800000;
+    border-radius: 10px;
+    background-color: beige;
+}
+
+.drinks .orange,
+.drinks .water,
+.drinks .Cola {
+    width: 200px;
+    text-align: center;
+    background-color: beige;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align: center;
+    margin-bottom: 10px;
+}
+footer{
+    text-align: center;
+}

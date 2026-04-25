@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+    <header>
+        <h1>Shopping Cart</h1>
+        <a href="Menu page.html">Back to Menu</a>
+    </header>
+    <div id="cart-container">
+        <div id="cart-items">
+            <p>Your cart is empty.</p>
+        </div>
+        <div id="cart-summary">
+            <h3>Total:</h3>
+            <p id="total-price">0 EGP</p>
+            <button id="checkout">Place Order</button>
+        </div>
+    </div>
+    <script>
+    const cart = JSON.parse(localStorage.getItem('cart')) || {};
+    const cartItemsDiv = document.getElementById('cart-items');
+    const totalPriceElement = document.getElementById('total-price');
+    const prices = {
+        "Beef Burger": 50,
+        "Chicken Shawarma": 55,
+        "Pizza Margherita": 60,
+        "Tomatoes": 10,
+        "Cucumber": 8,
+        "Carrots": 9,
+        "Apples": 20,
+        "Bananas": 18,
+        "Grapes": 25,
+        "Orange Juice": 15,
+        "Water": 5,
+        "Cola": 10
+    };
+    function updateCartUI() {
+        cartItemsDiv.innerHTML = '';
+        let total = 0;
+        const keys = Object.keys(cart);
+        if (keys.length === 0) {
+            cartItemsDiv.innerHTML = '<p>Your cart is empty.</p>';
+            totalPriceElement.textContent = '0 EGP';
+            return;
+        }
+        keys.forEach(item => {
+            const quantity = cart[item];
+            const unitPrice = prices[item] || 0;
+            const itemTotal = unitPrice * quantity;
+            total += itemTotal;
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'cart-item';
+            itemDiv.innerHTML = `
+                <h4>${item}</h4>
+                <p>Unit Price: ${unitPrice} EGP</p>
+                <label>
+                    Quantity: 
+                    <input type="number" min="1" value="${quantity}" data-name="${item}">
+                </label>
+                  <p>Item Total: <span class="item-total">${itemTotal}</span> EGP</p>
+            `;
+            cartItemsDiv.appendChild(itemDiv);
+        });
+        totalPriceElement.textContent = `${total} EGP`;
+        attachQuantityEvents();
+    }
+    function attachQuantityEvents() {
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('input', () => {
+                const name = input.dataset.name;
+                const newQty = parseInt(input.value);
+                if (newQty >= 1) {
+                    cart[name] = newQty;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartUI();
+                }
+            });
+        });
+    }
+    document.getElementById('checkout').addEventListener('click', () => {
+        if (Object.keys(cart).length === 0) {
+            alert('Your cart is empty. Please add items to the cart before placing an order.');
+            return;
+        }
+        alert('Your order has been placed successfully!');
+        localStorage.removeItem('cart'); 
+        updateCartUI();
+    });
+    updateCartUI();
+</script>
+</body>
+</html>
